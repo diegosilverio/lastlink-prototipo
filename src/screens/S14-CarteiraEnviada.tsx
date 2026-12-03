@@ -1,4 +1,4 @@
-// S14 · Carteira em análise — substitui o step 14 da referência ("6 de 6", botão "Finalizar"). Etapa 4 de 6.
+// S14 · Carteira em análise — substitui o step 14 da referência ("6 de 6", botão "Finalizar"). Etapa 4 de 7.
 import { useNavigate } from 'react-router';
 import { Bell, CheckCircle2, Clock } from 'lucide-react';
 import { useApp } from '../state/store';
@@ -27,12 +27,12 @@ export function S14CarteiraEnviada() {
           </span>
           <div>
             <h1 className="page-title">{w.status === 'aprovada' ? 'Carteira aprovada' : 'Carteira em análise'}</h1>
-            <p className="value row" style={{ gap: 8, marginTop: 8 }}>
-              <Clock size={20} aria-hidden /> Prazo: até 3 dias úteis
+            <p className="value row" style={{ gap: 8, marginTop: 8, fontSize: 16 }}>
+              <Clock size={18} aria-hidden /> Prazo: até 3 dias úteis
             </p>
             <p className="muted">Até {walletDeadline(w)}. Normalmente sai antes.</p>
           </div>
-          <p style={{ fontSize: 17 }} className="row wrap">
+          <p style={{ fontSize: 15 }} className="row wrap">
             <span>
               Enquanto isso, crie seu produto e sua oferta: <strong>você já pode vender.</strong>
             </span>

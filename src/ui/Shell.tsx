@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
-import { Bell, ChevronDown, ChevronUp, ListChecks, PanelRightClose } from 'lucide-react';
+import { ChevronDown, ChevronUp, ListChecks, PanelRightClose } from 'lucide-react';
 import { useApp } from '../state/store';
 import { Sidebar } from './Sidebar';
 import { PageHeader } from './PageHeader';
 import { ChecklistBody, useChecklist } from './Checklist';
-import { NotificationsDrawer } from './Notifications';
 import { useToast } from './Toast';
 
 interface Props {
@@ -51,15 +50,13 @@ function useNotificationToasts() {
 export function Shell({ mode, step, title, back, width = 'narrow', children }: Props) {
   const done = useApp((s) => s.onboardingDone);
   const setLastRoute = useApp((s) => s.setLastRoute);
-  const unread = useApp((s) => s.notifications.filter((n) => !n.read).length);
   const m = mode ?? (done ? 'app' : 'onboarding');
   const showStep = m !== 'app' && step;
   const [menuOpen, setMenuOpen] = useState(false);
-  const [notifOpen, setNotifOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
-  const { sell } = useChecklist(step);
+  const { all, doneCount } = useChecklist(step);
   const mainRef = useRef<HTMLElement>(null);
   useNotificationToasts();
 
@@ -85,27 +82,19 @@ export function Shell({ mode, step, title, back, width = 'narrow', children }: P
       <a href="#conteudo" className="skip-link">
         Pular para o conteúdo
       </a>
-      {m !== 'bare' && <Sidebar rail={m === 'onboarding'} open={menuOpen} onClose={() => setMenuOpen(false)} />}
+      {m === 'app' && <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />}
       <div className="shell__main">
         <PageHeader
           back={back}
           title={title}
           step={showStep ? step : undefined}
-          onMenu={m !== 'bare' ? () => setMenuOpen(true) : undefined}
-          right={
-            m !== 'bare' && (
-              <button type="button" className="icon-btn" onClick={() => setNotifOpen(true)} aria-label={`Notificações${unread ? `, ${unread} novas` : ''}`}>
-                <Bell size={20} aria-hidden />
-                {unread > 0 && <span className="notif-dot">{unread}</span>}
-              </button>
-            )
-          }
+          onMenu={m === 'app' ? () => setMenuOpen(true) : undefined}
         />
         {showChecklist && (
           <div className="checklist-mobile">
             <button type="button" className="checklist-mobile__btn" aria-expanded={mobileOpen} onClick={() => setMobileOpen((v) => !v)}>
               <span className="row" style={{ gap: 8 }}>
-                <ListChecks size={18} aria-hidden /> Checklist · {sell.filter((i) => i.mark === 'done').length} de {sell.length} para vender
+                <ListChecks size={18} aria-hidden /> Checklist · {doneCount} de {all.length} etapas
               </span>
               {mobileOpen ? <ChevronUp size={18} aria-hidden /> : <ChevronDown size={18} aria-hidden />}
             </button>
@@ -140,7 +129,6 @@ export function Shell({ mode, step, title, back, width = 'narrow', children }: P
             ))}
         </div>
       </div>
-      <NotificationsDrawer open={notifOpen} onClose={() => setNotifOpen(false)} />
     </div>
   );
 }

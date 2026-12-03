@@ -1,4 +1,4 @@
-// S06 · Boas-vindas e visão geral — substitui o painel vazio do step 6 da referência. Fim da Etapa 2 de 6.
+// S06 · Boas-vindas e visão geral — substitui o painel vazio do step 6 da referência. Fim da Etapa 2 de 7.
 import { useNavigate } from 'react-router';
 import { Camera, Clock, CreditCard, IdCard, Package, Wallet } from 'lucide-react';
 import { useApp } from '../state/store';
@@ -8,7 +8,7 @@ import { Button } from '../ui/Button';
 import { ONBOARDING_STEPS } from '../ui/Stepper';
 import { Note } from '../ui/Note';
 
-const times = ['1 min', '1 min', '1 min', '5 min', '3 min', 'na hora'];
+const times = ['1 min', '1 min', '1 min', '5 min', '2 min', '1 min', 'na hora'];
 
 export function S06BoasVindas() {
   const nav = useNavigate();
@@ -29,7 +29,7 @@ export function S06BoasVindas() {
       <Card
         title={
           <span className="row wrap" style={{ gap: 8 }}>
-            O caminho até vender <Note code="A24">O painel vazio vira a visão do caminho: 6 etapas, com tempo de cada uma.</Note>
+            O caminho até vender <Note code="A24">O painel vazio vira a visão do caminho: 7 etapas, com tempo de cada uma.</Note>
           </span>
         }
       >
@@ -41,7 +41,8 @@ export function S06BoasVindas() {
                 <div>
                   <p style={{ fontWeight: 700 }}>{s}</p>
                   {i === 3 && <p className="small muted">Análise em 1 a 3 dias úteis. Você vende enquanto isso.</p>}
-                  {i === 4 && <p className="small muted">Só 3 decisões: nome, preço e modalidade.</p>}
+                  {i === 4 && <p className="small muted">Só o nome é obrigatório.</p>}
+                  {i === 5 && <p className="small muted">Só 3 decisões: nome, preço e modalidade.</p>}
                 </div>
                 <span className="small muted">{i < 2 ? 'Feito' : times[i]}</span>
               </div>

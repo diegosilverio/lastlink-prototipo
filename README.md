@@ -13,7 +13,7 @@ npm run build    # typecheck + build de produção
 ## Roteiro de demonstração (menos de 3 minutos)
 
 1. **Landing** → "Criar conta grátis" → "Continuar com o Google" → **Sobre você**: Produtor digital, "Não, é minha primeira vez", "Ainda não faturo" → Continuar.
-2. **Boas-vindas**: linha do tempo das 6 etapas, "O que ter em mãos" e o card escuro anunciando a carteira → "Começar".
+2. **Boas-vindas**: linha do tempo das 7 etapas, "O que ter em mãos" e o card escuro anunciando a carteira → "Começar".
 3. **O que vai vender**: escolha **Somente checkout** → Continuar.
 4. **Recebimento: antes de começar** → "Criar carteira agora". Preencha titular (confirme no modal), dados (CPF, nascimento, PEP), CEP (preenche sozinho), documento (RG). No envio, tire só a frente e toque "Confirmar documento" para ver o erro apontando o verso. Toque **"Salvar e continuar depois"** → painel mostra "Continue de onde parou" (recarregue a página para provar a persistência) → "Continuar carteira" → verso → selfie → **"Enviar para análise"**.
 5. **Carteira em análise** → "Criar meu produto" → nome → **Configurações em checklist**: "Pronto para vender 1 de 2" e "Pronto para receber: em análise".

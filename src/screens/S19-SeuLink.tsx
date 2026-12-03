@@ -1,4 +1,4 @@
-// S19 · Seu link — o modal "Links de venda" do step 19 da referência vira a tela de conclusão. Etapa 6 de 6.
+// S19 · Seu link — o modal "Links de venda" do step 19 da referência vira a tela de conclusão. Etapa 7 de 7.
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { ExternalLink, PartyPopper } from 'lucide-react';
@@ -30,7 +30,7 @@ export function S19SeuLink() {
   if (!product) return <NotFound />;
   if (!offer) {
     return (
-      <Shell step={6} mode={wasDone ? 'app' : 'onboarding'} title="Seu link" back={`/produto/${product.id}`}>
+      <Shell step={7} mode={wasDone ? 'app' : 'onboarding'} title="Seu link" back={`/produto/${product.id}`}>
         <Card title="Falta a oferta">
           <p className="muted">O link de venda nasce da oferta. Crie a oferta e ele já começa a vender.</p>
           <Button style={{ marginTop: 16 }} onClick={() => nav(`/produto/${product.id}/oferta`)}>
@@ -44,7 +44,7 @@ export function S19SeuLink() {
   const approved = s.wallet.status === 'aprovada';
 
   return (
-    <Shell step={6} mode={wasDone ? 'app' : 'onboarding'} title="Seu link" back={`/produto/${product.id}/ofertas`}>
+    <Shell step={7} mode={wasDone ? 'app' : 'onboarding'} title="Seu link" back={`/produto/${product.id}/ofertas`}>
       <Card>
         <div className="stack" style={{ alignItems: 'flex-start' }}>
           <span className="icon-tile icon-tile--green icon-tile--lg">

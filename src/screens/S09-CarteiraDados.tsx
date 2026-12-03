@@ -1,4 +1,4 @@
-// S09 · Carteira: dados — substitui o step 9 da referência ("2 de 6"). Etapa 4 de 6.
+// S09 · Carteira: dados — substitui o step 9 da referência ("2 de 6"). Etapa 4 de 7.
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useApp } from '../state/store';

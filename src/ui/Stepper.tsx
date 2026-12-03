@@ -1,19 +1,19 @@
-export const ONBOARDING_STEPS = ['Conta', 'Sobre você', 'O que vai vender', 'Recebimento', 'Produto e oferta', 'Seu link'] as const;
+export const ONBOARDING_STEPS = ['Conta', 'Sobre você', 'O que vai vender', 'Carteira', 'Produto', 'Oferta', 'Seu link'] as const;
 
 export function Stepper({ step }: { step: number }) {
   return (
     <div className="stepper">
       <p className="stepper__label" aria-live="polite">
-        Etapa {step} de 6 <span>· {ONBOARDING_STEPS[step - 1]}</span>
+        Etapa {step} de {ONBOARDING_STEPS.length} <span>· {ONBOARDING_STEPS[step - 1]}</span>
       </p>
       <div
         className="stepper__bar"
         role="progressbar"
         aria-label="Progresso do cadastro"
         aria-valuemin={1}
-        aria-valuemax={6}
+        aria-valuemax={ONBOARDING_STEPS.length}
         aria-valuenow={step}
-        aria-valuetext={`Etapa ${step} de 6, ${ONBOARDING_STEPS[step - 1]}`}
+        aria-valuetext={`Etapa ${step} de ${ONBOARDING_STEPS.length}, ${ONBOARDING_STEPS[step - 1]}`}
       >
         {ONBOARDING_STEPS.map((s, i) => (
           <span key={s} className={`stepper__seg ${i + 1 < step ? 'stepper__seg--done' : i + 1 === step ? 'stepper__seg--current' : ''}`} />
