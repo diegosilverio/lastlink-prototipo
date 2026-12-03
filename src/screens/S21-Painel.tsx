@@ -1,6 +1,6 @@
 // S21 · Painel depois do onboarding — tela NOVA que fecha o ciclo (layout do painel da referência).
 import { useNavigate } from 'react-router';
-import { ArrowRight, CheckCircle2, Play } from 'lucide-react';
+import { AlertCircle, ArrowRight, CheckCircle2, Play, Tag, Wallet } from 'lucide-react';
 import { useApp } from '../state/store';
 import { screenForPath } from '../state/reference';
 import { getProductStatus, walletDeadline, walletNextRoute, walletSubStep } from '../state/status';
@@ -70,22 +70,26 @@ export function S21Painel() {
                 {w.status === 'em_analise' ? `Nada pendente da sua parte. Carteira em análise até ${walletDeadline(w)}.` : 'Tudo certo por aqui.'}
               </p>
             ) : (
-              <ul className="stack-sm" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-                {pending.map((p) => (
-                  <li key={p.key}>
-                    <Banner
-                      variant={p.tone}
-                      title={p.title}
-                      action={
-                        <Button size="sm" variant="secondary" iconRight={<ArrowRight size={14} aria-hidden />} onClick={() => nav(p.to)}>
-                          {p.cta}
-                        </Button>
-                      }
-                    >
-                      {p.text}
-                    </Banner>
-                  </li>
-                ))}
+              <ul className="pending-list">
+                {pending.map((p) => {
+                  const Icon = p.tone === 'error' ? AlertCircle : p.key === 'w' ? Wallet : Tag;
+                  return (
+                    <li key={p.key} className="pending-item">
+                      <span className={`icon-tile ${p.tone === 'error' ? 'pending-item__icon--error' : ''}`}>
+                        <Icon size={18} aria-hidden />
+                      </span>
+                      <div className="grow stack-sm" style={{ gap: 4 }}>
+                        <p style={{ fontWeight: 700 }}>{p.title}</p>
+                        <p className="small muted">{p.text}</p>
+                        <div style={{ marginTop: 6 }}>
+                          <Button size="sm" variant="secondary" iconRight={<ArrowRight size={14} aria-hidden />} onClick={() => nav(p.to)}>
+                            {p.cta}
+                          </Button>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </Card>

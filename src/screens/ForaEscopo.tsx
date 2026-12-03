@@ -10,6 +10,7 @@ import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 import { WalletCard } from '../ui/WalletCard';
 import { ProductsCard } from '../ui/ProductsCard';
+import { SalesEmpty } from '../ui/SalesEmpty';
 
 export function ForaEscopo() {
   const { area } = useParams();
@@ -46,7 +47,7 @@ export function NotFound() {
 export function Produtos() {
   return (
     <Shell mode="app" title="Produtos" width="mid">
-      <ProductsCard />
+      <ProductsCard asPage />
     </Shell>
   );
 }
@@ -59,7 +60,7 @@ export function Financeiro() {
       <WalletCard />
       <Card title="Vendas">
         {sales.length === 0 ? (
-          <p className="muted">Nenhuma venda ainda.</p>
+          <SalesEmpty />
         ) : (
           <ul className="section-list" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {sales.map((v) => (

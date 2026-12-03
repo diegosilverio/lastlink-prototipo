@@ -80,6 +80,8 @@ export interface Offer {
   parcelasMax: number;
   status: OfferStatus;
   moedasExtras: { usd: boolean; eur: boolean };
+  /** Preço em cada moeda extra ligada. */
+  precosExtras?: { usd?: number; eur?: number };
   slug: string;
   createdAt: string;
 }
@@ -129,6 +131,9 @@ export interface OfferDraft {
   parcelasMax: number;
   usd: boolean;
   eur: boolean;
+  /** Opcionais: rascunhos salvos antes deste campo não os têm. */
+  priceUsd?: string;
+  priceEur?: string;
   cupons: boolean;
   orderBump: boolean;
   afiliados: boolean;

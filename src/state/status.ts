@@ -3,7 +3,7 @@ import { addBusinessDays, formatDate, round2 } from './money';
 
 /**
  * ÚNICA fonte do status do produto. Usado na lista de produtos, nas configurações do produto,
- * na lista de ofertas, no modal/tela de links e no checklist.
+ * na lista de ofertas e no modal/tela de links.
  */
 export function getProductStatus(product: Product, offers: Offer[], wallet: Wallet): ProductStatus {
   const hasActiveOffer = offers.some((o) => o.productId === product.id && o.status === 'ativa');

@@ -3,6 +3,10 @@ export const TAXA_FIXA = 2.49;
 
 const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 export const formatBRL = (v: number) => brl.format(Number.isFinite(v) ? v : 0);
+const usd = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'USD' });
+const eur = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'EUR' });
+export const formatUSD = (v: number) => usd.format(Number.isFinite(v) ? v : 0);
+export const formatEUR = (v: number) => eur.format(Number.isFinite(v) ? v : 0);
 
 const dateFmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long' });
 const dateTimeFmt = new Intl.DateTimeFormat('pt-BR', {

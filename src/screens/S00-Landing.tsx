@@ -1,5 +1,5 @@
 // S00 · Landing — réplica da landing atual (www.lastlink.com), step 0 da referência.
-// Mantida como referência, SEM alterações de estrutura ou visual. Só os CTAs levam ao fluxo do protótipo.
+// Mantida como referência, sem alterações de estrutura; a logo é a oficial em branco. Só os CTAs levam ao fluxo do protótipo.
 // Todo o texto vem de ./landing/content.ts (pessoas, fotos e marcas de terceiros são placeholders).
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
@@ -7,12 +7,13 @@ import { ArrowRight, Check, Minus, Plus, MessageCircle } from 'lucide-react';
 import { useApp } from '../state/store';
 import { fee, formatBRL } from '../state/money';
 import * as C from './landing/content';
+import { Logo } from '../ui/Logo';
 import '../landing.css';
 
 function Wordmark() {
   return (
     <Link to="/" className="ll-wordmark" aria-label="Lastlink, início">
-      <span className="ll-wordmark__dot" aria-hidden /> lastlink
+      <Logo tone="white" height={24} />
     </Link>
   );
 }

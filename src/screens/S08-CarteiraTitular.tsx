@@ -79,21 +79,19 @@ export function S08CarteiraTitular() {
               ]}
             />
           )}
+          {!locked && (
+            <div className="row" style={{ alignItems: 'flex-start' }}>
+              <p className="small muted grow">
+                <strong style={{ display: 'block' }}>O titular não pode ser trocado depois.</strong>
+                Todo o dinheiro das vendas vai para a pessoa física ou jurídica que você escolher aqui. Se tiver CNPJ e quiser receber nele, escolha pessoa jurídica agora.
+              </p>
+              <Note code="A13" right>
+                O aviso irreversível sai da caixa cinza de baixo contraste: fica junto da escolha e ganha destaque na confirmação.
+              </Note>
+            </div>
+          )}
         </div>
       </Card>
-
-      {!locked && (
-        <div className="row" style={{ alignItems: 'flex-start' }}>
-          <div className="grow">
-            <Banner variant="warning" title="O titular não pode ser trocado depois.">
-              Todo o dinheiro das vendas vai para a pessoa física ou jurídica que você escolher aqui. Se tiver CNPJ e quiser receber nele, escolha pessoa jurídica agora.
-            </Banner>
-          </div>
-          <Note code="A13" right>
-            O aviso irreversível sai da caixa cinza de baixo contraste e ganha destaque + confirmação.
-          </Note>
-        </div>
-      )}
 
       <Modal
         open={confirm}

@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router';
 import { ChevronDown, ChevronUp, CreditCard, Lock, QrCode, Repeat, ShieldCheck, Wallet } from 'lucide-react';
 import { useApp, emptyOfferDraft } from '../state/store';
 import type { Modalidade, OfferDraft } from '../state/types';
-import { fee, formatBRL, parseBRL } from '../state/money';
+import { fee, formatBRL, formatEUR, formatUSD, parseBRL } from '../state/money';
 import { Shell } from '../ui/Shell';
 import { Card, KV } from '../ui/Card';
 import { Button } from '../ui/Button';
@@ -19,6 +19,12 @@ import { Note } from '../ui/Note';
 import { NotFound } from './ForaEscopo';
 
 const modalidadeLabel: Record<Modalidade, string> = { unico: 'Pagamento único', assinatura: 'Assinatura' };
+
+/** Mostra o valor digitado na moeda; sem valor válido, só o nome da moeda. */
+function extraLabel(raw: string | undefined, fmt: (v: number) => string, name: string) {
+  const v = parseBRL(raw ?? '');
+  return Number.isFinite(v) && v > 0 ? fmt(v) : name;
+}
 
 function Preview({ productName, d, price }: { productName: string; d: OfferDraft; price: number }) {
   const valid = Number.isFinite(price) && price > 0;
@@ -67,7 +73,12 @@ function Preview({ productName, d, price }: { productName: string; d: OfferDraft
             <ShieldCheck size={14} aria-hidden /> Compra segura
           </p>
         </div>
-        {(d.usd || d.eur) && <p className="small muted">Também em: {[d.usd && 'dólar', d.eur && 'euro'].filter(Boolean).join(' e ')}</p>}
+        {(d.usd || d.eur) && (
+          <p className="small muted">
+            Também em:{' '}
+            {[d.usd && extraLabel(d.priceUsd, formatUSD, 'dólar'), d.eur && extraLabel(d.priceEur, formatEUR, 'euro')].filter(Boolean).join(' e ')}
+          </p>
+        )}
       </div>
     </div>
   );
@@ -111,6 +122,11 @@ export function S17Oferta() {
     if (!d.name.trim()) err.name = 'Dê um nome à oferta (ex.: Oferta de lançamento). O comprador vê esse nome.';
     if (!Number.isFinite(price)) err.price = 'Escreva o preço, por exemplo 97,00.';
     else if (price < 5) err.price = 'O preço mínimo é R$ 5,00.';
+    const usdPrice = parseBRL(d.priceUsd ?? '');
+    const eurPrice = parseBRL(d.priceEur ?? '');
+    if (d.usd && !(Number.isFinite(usdPrice) && usdPrice >= 1)) err.priceUsd = 'Escreva o preço em dólar, por exemplo 19,00 (mínimo US$ 1,00).';
+    if (d.eur && !(Number.isFinite(eurPrice) && eurPrice >= 1)) err.priceEur = 'Escreva o preço em euro, por exemplo 17,00 (mínimo € 1,00).';
+    if (err.priceUsd || err.priceEur) setAdvanced(true);
     if (!d.modalidade) err.modalidade = 'Escolha a modalidade: pagamento único ou assinatura.';
     setErrors(err);
     if (Object.keys(err).length) {
@@ -240,8 +256,36 @@ export function S17Oferta() {
             </button>
             {advanced && (
               <div id="avancadas" className="stack-sm" style={{ marginTop: 8, borderTop: '1px solid var(--border-subtle)', paddingTop: 8 }}>
-                <Toggle label="Vender também em dólar" description="Para compradores fora do Brasil." checked={d.usd} onChange={(v) => set({ usd: v })} />
-                <Toggle label="Vender também em euro" checked={d.eur} onChange={(v) => set({ eur: v })} />
+                <Toggle label="Vender também em dólar" description="Para compradores fora do Brasil." checked={d.usd} onChange={(v) => set({ usd: v, ...(v ? {} : { priceUsd: '' }) })} />
+                {d.usd && (
+                  <div className="currency-extra">
+                    <Input
+                      label="Preço em dólar"
+                      prefix="US$"
+                      inputMode="decimal"
+                      placeholder="19,00"
+                      value={d.priceUsd ?? ''}
+                      onChange={(e) => set({ priceUsd: e.target.value })}
+                      error={errors.priceUsd}
+                      hint="É o valor que o comprador vê quando paga em dólar."
+                    />
+                  </div>
+                )}
+                <Toggle label="Vender também em euro" description="Para compradores fora do Brasil." checked={d.eur} onChange={(v) => set({ eur: v, ...(v ? {} : { priceEur: '' }) })} />
+                {d.eur && (
+                  <div className="currency-extra">
+                    <Input
+                      label="Preço em euro"
+                      prefix="€"
+                      inputMode="decimal"
+                      placeholder="17,00"
+                      value={d.priceEur ?? ''}
+                      onChange={(e) => set({ priceEur: e.target.value })}
+                      error={errors.priceEur}
+                      hint="É o valor que o comprador vê quando paga em euro."
+                    />
+                  </div>
+                )}
                 <Toggle label="Cupons de desconto" description="Fora do escopo do protótipo." checked={d.cupons} onChange={(v) => set({ cupons: v })} />
                 <Toggle label="Order bump" description="Oferta extra no checkout. Fora do escopo do protótipo." checked={d.orderBump} onChange={(v) => set({ orderBump: v })} />
                 <Toggle label="Programa de afiliados" description="Fora do escopo do protótipo." checked={d.afiliados} onChange={(v) => set({ afiliados: v })} />
@@ -283,6 +327,8 @@ export function S17Oferta() {
             rows={[
               { label: 'Oferta', value: d.name },
               { label: 'Preço', value: formatBRL(price) + (d.modalidade === 'assinatura' ? (d.periodicidade === 'anual' ? ' /ano' : ' /mês') : '') },
+              ...(d.usd ? [{ label: 'Preço em dólar', value: formatUSD(parseBRL(d.priceUsd ?? '')) }] : []),
+              ...(d.eur ? [{ label: 'Preço em euro', value: formatEUR(parseBRL(d.priceEur ?? '')) }] : []),
               { label: 'Modalidade', value: d.modalidade ? modalidadeLabel[d.modalidade] : '' },
               { label: 'Você recebe por venda', value: formatBRL(f.net), total: true },
             ]}

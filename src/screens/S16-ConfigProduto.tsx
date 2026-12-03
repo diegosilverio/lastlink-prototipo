@@ -1,7 +1,7 @@
 // S16 · Configurações do produto como checklist — substitui o step 16 da referência. Etapa 5 de 7.
 import { useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { CalendarDays, Check, ChevronRight, Circle, FileDown, GraduationCap, MessagesSquare, Plug, Settings, Tag, Truck, Users, Wallet } from 'lucide-react';
+import { AlertCircle, CalendarDays, Check, ChevronRight, Circle, Clock, FileDown, GraduationCap, MessagesSquare, Plug, Settings, Tag, Truck, Users, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useApp } from '../state/store';
 import type { ProductType } from '../state/types';
@@ -10,27 +10,22 @@ import { Shell } from '../ui/Shell';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
-import { LockBanner } from '../ui/LockBanner';
+import { lockCopyBuild } from '../state/copy';
 import { Modal } from '../ui/Modal';
 import { Note } from '../ui/Note';
 import { NotFound } from './ForaEscopo';
 
-type Req = 'vender' | 'receber' | 'opcional';
 interface Section {
   key: string;
   icon: LucideIcon;
   title: string;
   desc: string;
-  req: Req;
+  tag?: ReactNode;
   state?: ReactNode;
   onClick: () => void;
 }
 
-const reqBadge: Record<Req, ReactNode> = {
-  vender: <Badge tone="dark" noIcon>Obrigatório para vender</Badge>,
-  receber: <Badge tone="info" noIcon>Obrigatório para receber</Badge>,
-  opcional: <Badge outline noIcon>Opcional</Badge>,
-};
+const optionalTag = <Badge outline noIcon>Opcional</Badge>;
 
 /** Seções de entrega geradas pelo tipo (Somente checkout não mostra Área de membros, Turmas nem Canais). */
 function deliverySections(type: ProductType): { key: string; icon: LucideIcon; title: string; desc: string }[] {
@@ -65,11 +60,36 @@ export function S16ConfigProduto() {
   const sellDone = offers.length > 0 ? 2 : 1;
   const w = s.wallet;
   const wm = walletStatusMeta[w.status];
+  // "Pronto para receber" segue o mesmo desenho de "Pronto para vender": duas etapas e uma explicação.
+  const walletSent = w.status === 'em_analise' || w.status === 'aprovada' || w.status === 'recusada';
+  const receiveDone = w.status === 'aprovada' ? 2 : w.status === 'em_analise' ? 1 : 0;
+  const lock = lockCopyBuild(w.status, walletDeadline(w), w.motivoRecusa);
+  const approval = {
+    mark: w.status === 'aprovada' ? 'done' : w.status === 'em_analise' ? 'info' : w.status === 'recusada' ? 'error' : 'todo',
+    icon: w.status === 'aprovada' ? <Check size={13} strokeWidth={3} aria-hidden /> : w.status === 'em_analise' ? <Clock size={12} aria-hidden /> : w.status === 'recusada' ? <AlertCircle size={12} aria-hidden /> : <Circle size={8} aria-hidden />,
+    label: w.status === 'aprovada' ? 'Carteira aprovada' : w.status === 'em_analise' ? `Em análise até ${walletDeadline(w)}` : w.status === 'recusada' ? 'Corrigir um dado' : 'Aprovação em até 3 dias úteis',
+  };
 
   const sections: Section[] = [
+    {
+      key: 'ofertas',
+      icon: Tag,
+      title: 'Ofertas',
+      desc: offers.length ? `${offers.length} ${offers.length > 1 ? 'ofertas ativas' : 'oferta ativa'}. O link já está vendendo.` : 'Preço e modalidade. É o que gera seu link de venda.',
+      state: offers.length ? <Badge tone="success">Feito</Badge> : undefined,
+      onClick: () => nav(offers.length ? `/produto/${product.id}/ofertas` : `/produto/${product.id}/oferta`),
+    },
+    {
+      key: 'carteiras',
+      icon: Wallet,
+      title: 'Carteiras',
+      desc: w.status === 'em_analise' ? `${w.nome || 'Minha carteira'} · prazo até ${walletDeadline(w)}` : w.nome || 'Onde o dinheiro das vendas cai.',
+      state: <Badge tone={wm.tone}>{w.status === 'em_analise' ? 'Em análise' : wm.label}</Badge>,
+      onClick: () => nav(walletNextRoute(w)),
+    },
     ...deliverySections(product.type).map((d) => ({
       ...d,
-      req: 'opcional' as Req,
+      tag: optionalTag,
       onClick: () =>
         setModal({
           title: d.title,
@@ -79,26 +99,8 @@ export function S16ConfigProduto() {
               : `${d.desc} No protótipo, esta configuração aparece de forma resumida (fora do escopo).`,
         }),
     })),
-    {
-      key: 'ofertas',
-      icon: Tag,
-      title: 'Ofertas',
-      desc: offers.length ? `${offers.length} ${offers.length > 1 ? 'ofertas ativas' : 'oferta ativa'}. O link já está vendendo.` : 'Preço e modalidade. É o que gera seu link de venda.',
-      req: 'vender',
-      state: offers.length ? <Badge tone="success">Feito</Badge> : <Badge tone="warning">Falta criar</Badge>,
-      onClick: () => nav(offers.length ? `/produto/${product.id}/ofertas` : `/produto/${product.id}/oferta`),
-    },
-    {
-      key: 'carteiras',
-      icon: Wallet,
-      title: 'Carteiras',
-      desc: w.status === 'em_analise' ? `${w.nome || 'Minha carteira'} · prazo até ${walletDeadline(w)}` : w.nome || 'Onde o dinheiro das vendas cai.',
-      req: 'receber',
-      state: <Badge tone={wm.tone}>{wm.label}</Badge>,
-      onClick: () => nav(walletNextRoute(w)),
-    },
-    { key: 'config', icon: Settings, title: 'Configurações adicionais', desc: 'Suporte, e-mails e política de reembolso.', req: 'opcional', onClick: () => setModal({ title: 'Configurações adicionais', text: 'Fora do escopo do protótipo.' }) },
-    { key: 'integracoes', icon: Plug, title: 'Integrações', desc: 'Pixel, ferramentas de e-mail e automações.', req: 'opcional', onClick: () => setModal({ title: 'Integrações', text: 'Fora do escopo do protótipo.' }) },
+    { key: 'config', icon: Settings, title: 'Configurações adicionais', desc: 'Suporte, e-mails e política de reembolso.', tag: optionalTag, onClick: () => setModal({ title: 'Configurações adicionais', text: 'Fora do escopo do protótipo.' }) },
+    { key: 'integracoes', icon: Plug, title: 'Integrações', desc: 'Pixel, ferramentas de e-mail e automações.', tag: optionalTag, onClick: () => setModal({ title: 'Integrações', text: 'Fora do escopo do protótipo.' }) },
   ];
 
   return (
@@ -112,11 +114,11 @@ export function S16ConfigProduto() {
             <h1 className="card-title" style={{ fontSize: 20 }}>
               {product.name}
             </h1>
-            <div className="row wrap" style={{ gap: 6, marginTop: 4 }}>
-              <Badge outline noIcon>
-                {typeLabels[product.type]}
-              </Badge>
-              <Badge tone={productStatusMeta[status].tone}>{productStatusMeta[status].label}</Badge>
+            <p className="small muted" style={{ marginTop: 4 }}>
+              Tipo: {typeLabels[product.type]}
+            </p>
+            <div className="row wrap small muted" style={{ gap: 6 }}>
+              <span>{productStatusMeta[status].label}</span>
               <Note code="A18">Um único status, calculado em getProductStatus(), igual em todas as telas.</Note>
             </div>
           </div>
@@ -159,35 +161,43 @@ export function S16ConfigProduto() {
         </Card>
         <Card tight>
           <div className="stack-sm">
-            <p className="eyebrow">Pronto para receber</p>
-            <div>
-              <Badge tone={wm.tone}>{wm.label}</Badge>
+            <div className="row-between">
+              <p className="eyebrow">Pronto para receber</p>
+              <span className="value" style={{ fontSize: 17 }}>
+                {receiveDone} de 2
+              </span>
             </div>
-            <p className="small muted">
-              {w.status === 'em_analise'
-                ? `Até ${walletDeadline(w)}. Você vende normalmente enquanto isso.`
-                : w.status === 'aprovada'
-                  ? 'Tudo certo: o dinheiro das vendas cai na sua carteira.'
-                  : w.status === 'recusada'
-                    ? w.motivoRecusa
-                    : 'Sem carteira aprovada, as vendas ficam retidas.'}
-            </p>
-            {w.status !== 'em_analise' && w.status !== 'aprovada' && (
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0 }} className="stack-sm">
+              <li className="row" style={{ gap: 8 }}>
+                <span className={`checklist__mark ${walletSent ? 'checklist__mark--done' : ''}`}>
+                  {walletSent ? <Check size={13} strokeWidth={3} aria-hidden /> : <Circle size={8} aria-hidden />}
+                </span>
+                {walletSent ? 'Carteira enviada' : w.status === 'em_andamento' ? 'Concluir a carteira' : 'Criar a carteira'}
+              </li>
+              <li className="row" style={{ gap: 8 }}>
+                <span className={`checklist__mark checklist__mark--${approval.mark}`}>{approval.icon}</span>
+                {approval.label}
+              </li>
+            </ul>
+            <div className="row" style={{ alignItems: 'flex-start' }}>
+              <p className="small muted grow">
+                {w.status === 'em_analise'
+                  ? 'Pode vender normalmente. As vendas ficam retidas até a aprovação.'
+                  : lock
+                    ? `${lock.title} ${lock.text}`
+                    : 'Tudo certo: o dinheiro das vendas cai na sua carteira.'}
+              </p>
+              <Note code="A13" right>
+                O banner "precisa vincular carteira" vira o estado real da carteira, dizendo o que trava (receber, não vender).
+              </Note>
+            </div>
+            {lock?.cta && (
               <Button size="sm" variant="secondary" onClick={() => nav(walletNextRoute(w))}>
-                {w.status === 'recusada' ? 'Corrigir dados' : w.status === 'em_andamento' ? 'Continuar carteira' : 'Criar carteira'}
+                {lock.cta}
               </Button>
             )}
           </div>
         </Card>
-      </div>
-
-      <div className="row" style={{ alignItems: 'flex-start' }}>
-        <div className="grow">
-          <LockBanner phase="build" />
-        </div>
-        <Note code="A13" right>
-          O banner "precisa vincular carteira" vira o estado real da carteira, dizendo o que trava (receber, não vender).
-        </Note>
       </div>
 
       <Card title="Seções do produto">
@@ -200,7 +210,7 @@ export function S16ConfigProduto() {
               <span className="grow">
                 <span className="row wrap" style={{ gap: 8 }}>
                   <span style={{ fontWeight: 700 }}>{sec.title}</span>
-                  {reqBadge[sec.req]}
+                  {sec.tag}
                 </span>
                 <span className="small muted" style={{ display: 'block' }}>
                   {sec.desc}
