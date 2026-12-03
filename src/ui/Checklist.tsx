@@ -2,8 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { AlertCircle, Check, Clock, AlertTriangle } from 'lucide-react';
 import { useApp } from '../state/store';
-import { getProductStatus, productStatusMeta, walletNextRoute, walletStatusMeta } from '../state/status';
-import { Badge } from './Badge';
+import { walletNextRoute, walletStatusMeta } from '../state/status';
 
 type Mark = 'done' | 'current' | 'todo' | 'warning' | 'info' | 'error';
 interface Item {
@@ -49,8 +48,7 @@ export function useChecklist(step?: number) {
   const receive: Item = { label: 'Carteira', sub: walletStatusMeta[w.status].label, mark: wm[w.status], to: walletNextRoute(w) };
   const all = [...sell.slice(0, 3), { ...receive, forReceive: true }, ...sell.slice(3)] as (Item & { forReceive?: boolean })[];
   const doneCount = all.filter((i) => i.mark === 'done').length;
-  const status = product ? getProductStatus(product, s.offers, w) : null;
-  return { sell, receive, all, doneCount, status };
+  return { sell, receive, all, doneCount };
 }
 
 function Row({ i, tag }: { i: Item; tag?: string }) {
@@ -86,7 +84,7 @@ function Row({ i, tag }: { i: Item; tag?: string }) {
 }
 
 export function ChecklistBody({ step }: { step?: number }) {
-  const { all: items, doneCount: done, status } = useChecklist(step);
+  const { all: items, doneCount: done } = useChecklist(step);
   // Uma única sequência, na ordem das 7 etapas: a Carteira entra na posição 4 (depois de "O que vai vender").
   return (
     <div>
@@ -104,11 +102,6 @@ export function ChecklistBody({ step }: { step?: number }) {
       <p className="small muted" style={{ marginTop: 8 }}>
         Você pode vender antes da aprovação da carteira. O valor fica retido até ela ser aprovada.
       </p>
-      {status && (
-        <div className="checklist__group">
-          <Badge tone={productStatusMeta[status].tone}>{productStatusMeta[status].label}</Badge>
-        </div>
-      )}
     </div>
   );
 }

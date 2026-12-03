@@ -10,7 +10,6 @@ import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 import { LockBanner } from '../ui/LockBanner';
 import { LinkBox, checkoutUrl } from '../ui/LinkBox';
-import { Balances } from '../ui/WalletCard';
 import { Note } from '../ui/Note';
 import { NotFound } from './ForaEscopo';
 
@@ -71,10 +70,6 @@ export function S19SeuLink() {
             Abrir checkout como comprador
           </Button>
         </div>
-      </Card>
-
-      <Card title="Seu saldo">
-        <Balances />
       </Card>
 
       <Card title="Como funciona">

@@ -102,21 +102,8 @@ a {
   color: var(--primary-text);
 }
 .wordmark {
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: -0.8px;
-  color: var(--text);
-  text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-}
-.wordmark__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--primary);
-  display: inline-block;
 }
 
 /* ---------- Stack helpers ---------- */
@@ -652,6 +639,61 @@ a {
     padding-left: 32px;
   }
 }
+/* Campo de preço que aparece ao ligar uma moeda extra */
+.currency-extra {
+  padding: 4px 0 12px 0;
+}
+/* Lista simples com ícone: Pendências (painel) e Vendas vazias (financeiro) */
+.pending-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pending-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.pending-item:first-child {
+  padding-top: 0;
+}
+.pending-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.pending-item__icon--error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+/* Sugestão de novo produto, abaixo da lista */
+.add-product {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-card);
+  background: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.add-product:hover {
+  border-color: var(--text-muted);
+}
+.add-product__icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-muted);
+}
 
 /* ---------- Modal ---------- */
 .modal-backdrop {
@@ -1169,7 +1211,7 @@ a {
 .section-row:last-child {
   border-bottom: none;
 }
-.section-row:hover {
+button.section-row:hover {
   background: var(--bg);
 }
 
@@ -1530,8 +1572,8 @@ a {
   padding: 14px 16px;
 }
 .balance--held {
-  background: var(--warning-bg);
-  border-color: var(--warning-border);
+  background: var(--bg);
+  border-color: var(--border);
 }
 .balance--free {
   background: var(--success-bg);
@@ -1545,7 +1587,7 @@ a {
   align-items: center;
 }
 .balance--held .balance__label {
-  color: var(--warning-text);
+  color: var(--text);
 }
 .balance--free .balance__label {
   color: var(--success-text);

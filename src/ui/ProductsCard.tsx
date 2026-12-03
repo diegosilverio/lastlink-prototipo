@@ -10,8 +10,11 @@ import { Badge } from './Badge';
 import { Modal } from './Modal';
 import { LinksModal } from './LinksModal';
 
-/** Lista de produtos com o status único. Busca só aparece com 5 produtos ou mais. */
-export function ProductsCard() {
+/**
+ * Lista de produtos com o status único. Busca só aparece com 5 produtos ou mais.
+ * asPage (tela Produtos): título maior e botão "Novo produto" ficam fora do card.
+ */
+export function ProductsCard({ asPage = false }: { asPage?: boolean }) {
   const s = useApp();
   const nav = useNavigate();
   const [q, setQ] = useState('');
@@ -19,16 +22,14 @@ export function ProductsCard() {
   const [links, setLinks] = useState<Offer | null>(null);
   const list = s.products.filter((p) => p.name.toLowerCase().includes(q.toLowerCase()));
 
-  return (
-    <Card
-      id="produtos"
-      title="Produtos"
-      actions={
-        <Button variant="secondary" size="sm" icon={<Plus size={16} aria-hidden />} onClick={() => nav(s.productType ? '/produto/novo' : '/tipo')}>
-          Novo produto
-        </Button>
-      }
-    >
+  const newButton = (
+    <Button variant="secondary" size="sm" icon={<Plus size={16} aria-hidden />} onClick={() => nav(s.productType ? '/produto/novo' : '/tipo')}>
+      Novo produto
+    </Button>
+  );
+
+  const card = (
+    <Card id="produtos" title={asPage ? undefined : 'Produtos'} actions={asPage ? undefined : newButton}>
       {s.products.length >= 5 && (
         <div className="input-wrap" style={{ marginBottom: 12 }}>
           <Search size={16} aria-hidden />
@@ -52,11 +53,13 @@ export function ProductsCard() {
                 <div className="avatar" style={{ width: 40, height: 40, fontSize: 15 }} aria-hidden>
                   {p.name.charAt(0).toUpperCase()}
                 </div>
-                <div className="grow">
+                <div className="grow" style={{ flexBasis: 170 }}>
                   <p style={{ fontWeight: 700 }}>{p.name}</p>
                   <p className="small muted">{typeLabels[p.type]}</p>
+                  <div style={{ marginTop: 6 }}>
+                    {st === 'rascunho' ? <Badge tone={productStatusMeta[st].tone}>{productStatusMeta[st].label}</Badge> : <Badge tone="success">Ativo</Badge>}
+                  </div>
                 </div>
-                <Badge tone={productStatusMeta[st].tone}>{productStatusMeta[st].label}</Badge>
                 <div className="row" style={{ gap: 4 }}>
                   {st === 'rascunho' ? (
                     <>
@@ -83,6 +86,17 @@ export function ProductsCard() {
           })}
         </ul>
       )}
+      {s.products.length > 0 && s.products.length < 5 && (
+        <button type="button" className="add-product" onClick={() => nav(s.productType ? '/produto/novo' : '/tipo')}>
+          <span className="add-product__icon">
+            <Plus size={18} aria-hidden />
+          </span>
+          <span className="grow">
+            <span style={{ display: 'block', fontWeight: 700 }}>Venda mais de um produto</span>
+            <span className="small muted">Um curso, uma mentoria, um e-book: cada produto ganha o próprio link. A carteira é a mesma para todos.</span>
+          </span>
+        </button>
+      )}
       <Modal
         open={!!del}
         onClose={() => setDel(null)}
@@ -108,5 +122,16 @@ export function ProductsCard() {
       </Modal>
       <LinksModal offer={links} onClose={() => setLinks(null)} />
     </Card>
+  );
+
+  if (!asPage) return card;
+  return (
+    <>
+      <div className="row-between" style={{ flexWrap: 'wrap', gap: 12 }}>
+        <h2 className="page-title">Produtos</h2>
+        {newButton}
+      </div>
+      {card}
+    </>
   );
 }

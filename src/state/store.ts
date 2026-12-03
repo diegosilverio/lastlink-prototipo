@@ -14,7 +14,7 @@ import type {
   Wallet,
   WalletStatus,
 } from './types';
-import { addBusinessDays, addDays, fee, formatBRL, round2, slugify, uid } from './money';
+import { addBusinessDays, addDays, fee, formatBRL, parseBRL, round2, slugify, uid } from './money';
 
 export const STORAGE_KEY = 'lastlink-prototipo-v1';
 
@@ -52,6 +52,8 @@ export const emptyOfferDraft = (): OfferDraft => ({
   parcelasMax: 12,
   usd: false, // moedas extras desligadas
   eur: false,
+  priceUsd: '',
+  priceEur: '',
   cupons: false,
   orderBump: false,
   afiliados: false,
@@ -265,6 +267,10 @@ export const useApp = create<AppState>()(
           // Regra: salvou a oferta, o link fica ativo para vendas, qualquer que seja o estado da carteira.
           status: 'ativa',
           moedasExtras: { usd: d.usd, eur: d.eur },
+          precosExtras: {
+            usd: d.usd ? parseBRL(d.priceUsd ?? '') : undefined,
+            eur: d.eur ? parseBRL(d.priceEur ?? '') : undefined,
+          },
           slug: slugify(product?.name ?? d.name),
           createdAt: now(),
         };

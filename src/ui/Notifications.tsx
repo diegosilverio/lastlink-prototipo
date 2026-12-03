@@ -5,6 +5,7 @@ import { useApp } from '../state/store';
 import { formatDateTime } from '../state/money';
 import type { AppNotification } from '../state/types';
 import { Modal } from './Modal';
+import { Logo } from './Logo';
 
 const icon = (n: AppNotification) => {
   switch (n.kind) {
@@ -65,9 +66,7 @@ export function NotificationList({ limit }: { limit?: number }) {
               </p>
             </div>
             <div className="email-mock__body stack-sm">
-              <p className="wordmark" style={{ fontSize: 18 }}>
-                <span className="wordmark__dot" aria-hidden /> Lastlink
-              </p>
+              <Logo height={20} />
               <p>Olá, {account?.name.split(' ')[0] ?? 'produtor'}.</p>
               <p style={{ fontWeight: 700 }}>{email.title}</p>
               <p className="muted">{email.body}</p>

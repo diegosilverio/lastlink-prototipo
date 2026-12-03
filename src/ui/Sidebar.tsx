@@ -18,6 +18,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
+import { Logo } from './Logo';
 
 export const NAV = [
   { label: 'Dashboard', icon: LayoutDashboard, to: '/painel' },
@@ -53,8 +54,7 @@ export function Sidebar({ rail, open, onClose }: { rail?: boolean; open: boolean
       <aside className={`sidebar ${rail ? 'sidebar--rail' : ''} ${open ? 'sidebar--open' : ''}`} aria-label="Menu principal">
         <div className="sidebar__brand">
           <Link to="/painel" className="wordmark" aria-label="Lastlink, ir para o painel">
-            <span className="wordmark__dot" aria-hidden />
-            {!rail && 'Lastlink'}
+            <Logo height={rail ? 12 : 24} />
           </Link>
           <button type="button" className="icon-btn topbar__menu" onClick={onClose} aria-label="Fechar menu">
             <X size={20} aria-hidden />

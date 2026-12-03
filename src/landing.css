@@ -162,19 +162,8 @@
   justify-content: flex-end;
 }
 .ll-wordmark {
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: -0.8px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: var(--ll-text) !important;
-}
-.ll-wordmark__dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50% 50% 50% 0;
-  background: var(--ll-text);
 }
 
 /* Hero */
