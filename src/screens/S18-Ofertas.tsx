@@ -1,4 +1,4 @@
-// S18 · Ofertas — substitui o step 18 da referência (lista de ofertas + banner "vincular carteira"). Etapa 5 de 6.
+// S18 · Ofertas — substitui o step 18 da referência (lista de ofertas + banner "vincular carteira"). Etapa 6 de 7.
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { ArrowRight, Link2, Plus } from 'lucide-react';
@@ -30,7 +30,7 @@ export function S18Ofertas() {
   const list = tab === 'ativas' ? active : inactive;
 
   return (
-    <Shell step={5} back={`/produto/${product.id}`} title="Ofertas">
+    <Shell step={6} back={`/produto/${product.id}`} title="Ofertas">
       <div className="row-between wrap">
         <div>
           <p className="eyebrow">{product.name}</p>
@@ -91,7 +91,7 @@ export function S18Ofertas() {
       {active.length > 0 && (
         <Card dark>
           <div className="stack-sm">
-            <p className="eyebrow">Etapa 6 de 6</p>
+            <p className="eyebrow">Etapa 7 de 7</p>
             <p className="card-title">Seu link está pronto e já está vendendo</p>
             <p className="muted">Copie, teste como comprador e veja como o dinheiro chega até você.</p>
             <div>

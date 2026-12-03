@@ -88,7 +88,7 @@
   gap: 8px;
   min-height: 46px;
   padding: 0 26px;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   font-weight: 700;
   font-size: 16px;
   border: 1px solid transparent;
@@ -118,7 +118,6 @@
 .ll-btn--outline-dark {
   border-color: var(--text);
   color: var(--text);
-  border-radius: 9px;
   min-height: 40px;
   font-size: 14px;
 }

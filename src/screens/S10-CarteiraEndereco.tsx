@@ -1,4 +1,4 @@
-// S10 · Carteira: endereço — substitui o step 10 da referência ("3 de 6"). Etapa 4 de 6.
+// S10 · Carteira: endereço — substitui o step 10 da referência ("3 de 6"). Etapa 4 de 7.
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { CheckCircle2, Loader2 } from 'lucide-react';

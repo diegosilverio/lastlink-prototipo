@@ -1,4 +1,4 @@
-// S02 · Sobre você — condensa os steps 2, 3, 4 e 5 da referência numa tela só. Etapa 2 de 6.
+// S02 · Sobre você — condensa os steps 2, 3, 4 e 5 da referência numa tela só. Etapa 2 de 7.
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { Headset, Link2 } from 'lucide-react';

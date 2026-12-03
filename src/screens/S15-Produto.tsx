@@ -1,4 +1,4 @@
-// S15 · Produto — substitui o step 15 da referência ("Criar produto · Vamos começar"). Etapa 5 de 6.
+// S15 · Produto — substitui o step 15 da referência ("Criar produto · Vamos começar"). Etapa 5 de 7.
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { CheckCircle2, ImagePlus, Link2, X } from 'lucide-react';
@@ -9,7 +9,6 @@ import { Shell } from '../ui/Shell';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Input, Textarea, focusFirstError } from '../ui/Input';
-import { Badge } from '../ui/Badge';
 import { Banner } from '../ui/Banner';
 
 export function S15Produto() {
@@ -45,14 +44,6 @@ export function S15Produto() {
 
   return (
     <Shell step={5} back={s.wallet.status === 'em_analise' ? '/carteira/enviada' : '/recebimento'}>
-      <div className="row wrap" style={{ gap: 8 }}>
-        <Badge tone="dark" noIcon>
-          Você vai vender: {typeLabels[type]}
-        </Badge>
-        <Link to="/tipo" className="small">
-          Trocar tipo
-        </Link>
-      </div>
       <div>
         <h1 className="page-title">Vamos começar</h1>
         <p className="page-sub">Só o nome é obrigatório. O resto você completa quando quiser.</p>
@@ -64,6 +55,17 @@ export function S15Produto() {
       )}
       <Card>
         <form className="stack" onSubmit={submit} noValidate>
+          <div className="field">
+            <p className="field__label" id="tipo-produto-label">
+              Tipo do produto
+            </p>
+            <div className="input-wrap" role="group" aria-labelledby="tipo-produto-label" style={{ justifyContent: 'space-between', background: 'var(--bg)' }}>
+              <span style={{ fontWeight: 500 }}>{typeLabels[type]}</span>
+              <Link to="/tipo" className="small">
+                Trocar tipo
+              </Link>
+            </div>
+          </div>
           <Input
             label="Nome do produto"
             placeholder="Ex.: Mentoria Express"

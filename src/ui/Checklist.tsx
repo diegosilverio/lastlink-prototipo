@@ -41,23 +41,31 @@ export function useChecklist(step?: number) {
     { label: 'Sobre você', mark: cur(2, !!s.profile.perfil), to: s.account ? '/sobre-voce' : undefined },
     { label: 'O que vai vender', mark: cur(3, !!s.productType), to: s.profile.perfil ? '/tipo' : undefined, sub: s.productType ? undefined : undefined },
     { label: 'Produto', mark: cur(5, !!product), to: product ? `/produto/${product.id}` : s.productType ? '/produto/novo' : undefined },
-    { label: 'Oferta', mark: cur(5, !!offer), to: product ? `/produto/${product.id}/oferta` : undefined, sub: offer ? 'Link vendendo' : undefined },
-    { label: 'Seu link', mark: cur(6, !!offer && s.onboardingDone), to: offer && product ? `/produto/${product.id}/link` : undefined },
+    { label: 'Oferta', mark: cur(6, !!offer), to: product ? `/produto/${product.id}/oferta` : undefined, sub: offer ? 'Link vendendo' : undefined },
+    { label: 'Seu link', mark: cur(7, !!offer && s.onboardingDone), to: offer && product ? `/produto/${product.id}/link` : undefined },
   ];
   const w = s.wallet;
-  const wm: Record<typeof w.status, Mark> = { nao_iniciada: step === 4 ? 'current' : 'warning', em_andamento: 'warning', em_analise: 'info', aprovada: 'done', recusada: 'error' };
+  const wm: Record<typeof w.status, Mark> = { nao_iniciada: step === 4 ? 'current' : 'todo', em_andamento: step === 4 ? 'current' : 'todo', em_analise: 'info', aprovada: 'done', recusada: 'error' };
   const receive: Item = { label: 'Carteira', sub: walletStatusMeta[w.status].label, mark: wm[w.status], to: walletNextRoute(w) };
-  const doneCount = sell.filter((i) => i.mark === 'done').length;
+  const all = [...sell.slice(0, 3), { ...receive, forReceive: true }, ...sell.slice(3)] as (Item & { forReceive?: boolean })[];
+  const doneCount = all.filter((i) => i.mark === 'done').length;
   const status = product ? getProductStatus(product, s.offers, w) : null;
-  return { sell, receive, doneCount, status };
+  return { sell, receive, all, doneCount, status };
 }
 
-function Row({ i }: { i: Item }) {
+function Row({ i, tag }: { i: Item; tag?: string }) {
   const body = (
     <>
       <MarkIcon m={i.mark} />
       <span className="grow">
-        <span style={{ display: 'block', fontWeight: i.mark === 'current' ? 700 : 500 }}>{i.label}</span>
+        <span style={{ display: 'block', fontWeight: i.mark === 'current' ? 700 : 500 }}>
+          {i.label}
+          {tag && (
+            <span className="badge badge--outline" style={{ marginLeft: 8, fontSize: 11, padding: '0 7px' }}>
+              {tag}
+            </span>
+          )}
+        </span>
         {i.sub && <span className="small muted">{i.sub}</span>}
       </span>
     </>
@@ -78,31 +86,24 @@ function Row({ i }: { i: Item }) {
 }
 
 export function ChecklistBody({ step }: { step?: number }) {
-  const { sell, receive, status } = useChecklist(step);
+  const { all: items, doneCount: done, status } = useChecklist(step);
+  // Uma única sequência, na ordem das 7 etapas: a Carteira entra na posição 4 (depois de "O que vai vender").
   return (
     <div>
-      <div className="checklist__group">
-        <div className="row-between">
-          <h3 className="eyebrow">Obrigatório para vender</h3>
-          <span className="small muted">
-            {sell.filter((i) => i.mark === 'done').length} de {sell.length}
-          </span>
-        </div>
-        <ul style={{ listStyle: 'none', margin: '6px 0 0', padding: 0 }}>
-          {sell.map((i) => (
-            <Row key={i.label} i={i} />
-          ))}
-        </ul>
+      <div className="row-between">
+        <h3 className="eyebrow">Etapas</h3>
+        <span className="small muted">
+          {done} de {items.length} etapas
+        </span>
       </div>
-      <div className="checklist__group">
-        <h3 className="eyebrow">Obrigatório para receber</h3>
-        <ul style={{ listStyle: 'none', margin: '6px 0 0', padding: 0 }}>
-          <Row i={receive} />
-        </ul>
-        <p className="small muted" style={{ marginTop: 4 }}>
-          Você pode vender antes da aprovação. O valor fica retido até a carteira ser aprovada.
-        </p>
-      </div>
+      <ul style={{ listStyle: 'none', margin: '6px 0 0', padding: 0 }}>
+        {items.map((i) => (
+          <Row key={i.label} i={i} tag={i.forReceive ? 'Para receber' : undefined} />
+        ))}
+      </ul>
+      <p className="small muted" style={{ marginTop: 8 }}>
+        Você pode vender antes da aprovação da carteira. O valor fica retido até ela ser aprovada.
+      </p>
       {status && (
         <div className="checklist__group">
           <Badge tone={productStatusMeta[status].tone}>{productStatusMeta[status].label}</Badge>

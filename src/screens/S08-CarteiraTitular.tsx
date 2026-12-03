@@ -1,4 +1,4 @@
-// S08 · Carteira: titular — substitui o step 8 da referência ("Criar carteira 1 de 6"). Etapa 4 de 6.
+// S08 · Carteira: titular — substitui o step 8 da referência ("Criar carteira 1 de 6"). Etapa 4 de 7.
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Building2, Lock, UserRound } from 'lucide-react';

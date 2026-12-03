@@ -1,4 +1,4 @@
-// S11 · Carteira: documento — substitui o step 11 da referência ("4 de 6", dicas de foto). Etapa 4 de 6.
+// S11 · Carteira: documento — substitui o step 11 da referência ("4 de 6", dicas de foto). Etapa 4 de 7.
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Check, X } from 'lucide-react';

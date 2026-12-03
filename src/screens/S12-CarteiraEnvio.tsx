@@ -1,4 +1,4 @@
-// S12 · Carteira: envio do documento — substitui o step 12 da referência ("Confirmar" desabilitado sem explicação). Etapa 4 de 6.
+// S12 · Carteira: envio do documento — substitui o step 12 da referência ("Confirmar" desabilitado sem explicação). Etapa 4 de 7.
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AlertCircle, Camera, CheckCircle2, Upload } from 'lucide-react';

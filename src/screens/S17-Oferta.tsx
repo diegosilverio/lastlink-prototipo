@@ -1,4 +1,4 @@
-// S17 · Oferta simples com prévia ao vivo — substitui o step 17 da referência (formulário de 12 blocos). Etapa 5 de 6.
+// S17 · Oferta simples com prévia ao vivo — substitui o step 17 da referência (formulário de 12 blocos). Etapa 6 de 7.
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { ChevronDown, ChevronUp, CreditCard, Lock, QrCode, Repeat, ShieldCheck, Wallet } from 'lucide-react';
@@ -128,7 +128,7 @@ export function S17Oferta() {
   };
 
   return (
-    <Shell step={5} back={`/produto/${product.id}`} width="wide" title="Nova oferta">
+    <Shell step={6} back={`/produto/${product.id}`} width="wide" title="Nova oferta">
       <div>
         <p className="eyebrow">{product.name}</p>
         <h1 className="page-title row wrap" style={{ gap: 10, marginTop: 4 }}>

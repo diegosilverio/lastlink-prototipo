@@ -1,4 +1,4 @@
-// S16 · Configurações do produto como checklist — substitui o step 16 da referência. Etapa 5 de 6.
+// S16 · Configurações do produto como checklist — substitui o step 16 da referência. Etapa 5 de 7.
 import { useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { CalendarDays, Check, ChevronRight, Circle, FileDown, GraduationCap, MessagesSquare, Plug, Settings, Tag, Truck, Users, Wallet } from 'lucide-react';

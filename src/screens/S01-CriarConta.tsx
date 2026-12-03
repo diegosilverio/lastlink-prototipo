@@ -1,4 +1,4 @@
-// S01 · Criar conta — substitui o step 1 da referência. Etapa 1 de 6.
+// S01 · Criar conta — substitui o step 1 da referência. Etapa 1 de 7.
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Check, Circle, Eye, EyeOff } from 'lucide-react';
@@ -76,13 +76,13 @@ export function S01CriarConta() {
               value={pass}
               onChange={(e) => setPass(e.target.value)}
               error={errors.pass}
-              hint="Veja as regras abaixo. Elas ficam verdes conforme você digita."
               suffix={
                 <button type="button" className="icon-btn" style={{ width: 36, height: 36 }} onClick={() => setShow((v) => !v)} aria-label={show ? 'Ocultar senha' : 'Mostrar senha'}>
                   {show ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
                 </button>
               }
             />
+            {pass.length > 0 && (
             <div className="row" style={{ alignItems: 'flex-start' }}>
               <ul className="rules grow" id="regras-senha" aria-label="Regras da senha">
                 {rules.map((r) => {
@@ -99,6 +99,7 @@ export function S01CriarConta() {
                 Regras da senha visíveis antes de digitar e marcadas ao vivo.
               </Note>
             </div>
+            )}
           </div>
           <Button type="submit" size="lg" block>
             Aceitar os termos e criar conta

@@ -1,4 +1,4 @@
-// S13 · Carteira: selfie — substitui o step 13 da referência ("5 de 6"). Etapa 4 de 6.
+// S13 · Carteira: selfie — substitui o step 13 da referência ("5 de 6"). Etapa 4 de 7.
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AlertCircle, Camera, EyeOff, RotateCcw } from 'lucide-react';

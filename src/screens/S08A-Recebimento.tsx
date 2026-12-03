@@ -1,4 +1,4 @@
-// S08A · Recebimento: antes de começar — tela NOVA, antes do step 8 da referência. Etapa 4 de 6.
+// S08A · Recebimento: antes de começar — tela NOVA, antes do step 8 da referência. Etapa 4 de 7.
 import { useNavigate } from 'react-router';
 import { Camera, Clock, IdCard, MapPin, UserRound, Wallet } from 'lucide-react';
 import { useApp } from '../state/store';
@@ -25,8 +25,7 @@ export function S08ARecebimento() {
   return (
     <Shell step={4} back="/tipo">
       <div>
-        <p className="eyebrow">Recebimento</p>
-        <h1 className="page-title" style={{ marginTop: 4 }}>
+        <h1 className="page-title">
           Agora, sua carteira
         </h1>
         <p className="page-sub">É aqui que o dinheiro das suas vendas cai. Você preenche uma vez e nós analisamos.</p>
@@ -58,19 +57,15 @@ export function S08ARecebimento() {
             </li>
           ))}
         </ol>
-      </Card>
-
-      <Card dark>
-        <div className="row" style={{ alignItems: 'flex-start', gap: 14 }}>
-          <span className="icon-tile icon-tile--green">
-            <Clock size={20} aria-hidden />
-          </span>
-          <div className="stack-sm">
-            <p className="card-title">A análise leva de 1 a 3 dias úteis</p>
-            <p className="muted">Enquanto isso, você cria o produto e a oferta e já pode vender. O valor das vendas fica retido e é liberado na aprovação.</p>
+        <div className="callout" style={{ marginTop: 16 }}>
+          <Clock size={18} aria-hidden style={{ marginTop: 2, flexShrink: 0 }} />
+          <div>
+            <p style={{ fontWeight: 700 }}>A análise leva de 1 a 3 dias úteis</p>
+            <p className="small muted">Enquanto isso, você cria o produto e a oferta e já pode vender. O valor das vendas fica retido e é liberado na aprovação.</p>
           </div>
         </div>
       </Card>
+
 
       <ContinueOnPhone what="faça o documento e a selfie com a câmera" />
 

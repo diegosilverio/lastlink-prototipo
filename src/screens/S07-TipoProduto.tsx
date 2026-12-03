@@ -1,4 +1,4 @@
-// S07 · O que você vai vender — substitui o step 7 da referência. Etapa 3 de 6.
+// S07 · O que você vai vender — substitui o step 7 da referência. Etapa 3 de 7.
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AtSign, CalendarDays, CreditCard, FileDown, Gamepad2, GraduationCap, MessageCircle, Send, Sparkles, Truck } from 'lucide-react';
@@ -70,7 +70,7 @@ export function S07TipoProduto() {
                       Sugerido para você
                     </Badge>
                   )}
-                  {assistedTypes.includes(t.id) && <Badge tone="info">Configuração assistida · até 2 dias úteis</Badge>}
+                  {assistedTypes.includes(t.id) && <Badge tone="info" noIcon>Assistida</Badge>}
                 </span>
               </span>
               <span className="card-title">{typeLabels[t.id]}</span>
@@ -79,6 +79,7 @@ export function S07TipoProduto() {
                 <Truck size={14} aria-hidden style={{ marginTop: 3, flexShrink: 0 }} />
                 <span>
                   <strong>Comprador:</strong> {typeDelivery[t.id].charAt(0).toLowerCase() + typeDelivery[t.id].slice(1)}
+                  {assistedTypes.includes(t.id) && '. Configuração assistida: nosso time deixa tudo pronto em até 2 dias úteis.'}
                 </span>
               </span>
             </button>
