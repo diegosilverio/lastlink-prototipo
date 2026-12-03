@@ -1,0 +1,88 @@
+/*
+ * Tokens da landing da Lastlink (seção de Preços) em light mode.
+ * Fonte da verdade do visual do protótipo. Nenhuma cor deve ser escrita fora deste arquivo.
+ *
+ * Contraste conferido (WCAG 2.x, razão):
+ *   --text-muted  #52564F / branco ........ 7.49  ✓   / --bg 6.72 ✓
+ *   --text-subtle #7A807A / branco ........ 4.04  ✗ → usado só em placeholder e elementos não essenciais
+ *   --primary-text #15801A / branco ....... 5.08  ✓   / --bg 4.56 ✓
+ *   --on-primary #07110A / --primary ...... 10.96 ✓
+ *   --on-accent-dark / --accent-dark ...... 15.97 ✓ (apoio #A6ACA4: 7.68 ✓)
+ *   --warning-text #7A4A00 / --warning-bg . 6.83  ✓
+ *   --error-text #B42318 / --error-bg ..... 5.79  ✓ (branco 6.57)
+ *   --info-text #1E4F8F / --info-bg ....... 7.19  ✓
+ *   --success-text #136B17 / --success-bg . 6.03  ✓
+ *   #34E13C NÃO é usado como cor de texto sobre fundo claro.
+ */
+:root {
+  --bg: #f2f3ef;
+  --surface: #ffffff;
+  --surface-muted: #e8eae4;
+  --border: #d8dad2;
+  --border-subtle: #e3e5de;
+  --text: #090909;
+  --text-muted: #52564f;
+  --text-subtle: #7a807a;
+
+  --primary: #34e13c;
+  --primary-hover: #2acb32;
+  --on-primary: #07110a;
+  --primary-text: #15801a;
+
+  --accent-dark: #021c15;
+  --on-accent-dark: #f2f3ef;
+  --on-accent-dark-muted: #a6aca4;
+
+  --warning-bg: #fff4d6;
+  --warning-border: #eccb73;
+  --warning-text: #7a4a00;
+  --warning-icon: #a66300;
+
+  --error-bg: #fdedec;
+  --error-border: #efb3ad;
+  --error-text: #b42318;
+
+  --info-bg: #eaf1fb;
+  --info-border: #b9cdeb;
+  --info-text: #1e4f8f;
+
+  --success-bg: #e6f8e7;
+  --success-border: #a7e3aa;
+  --success-text: #136b17;
+
+  /* Só para o painel de anotações da demo (não faz parte da interface do produto). */
+  --note: #6d28d9;
+  --note-text: #5b21b6;
+
+  /* Landing de referência (www.lastlink.com, dark), usada só na S00. */
+  --ll-bg: #090909;
+  --ll-surface: #121212;
+  --ll-surface-2: #1a1a1a;
+  --ll-border: #262626;
+  --ll-text: #f2f3ef;
+  --ll-muted: #a6aca4;
+  --ll-nav: rgba(2, 28, 21, 0.92);
+  --ll-footer: #021c15;
+  --ll-light: #f2f3ef;
+  --ll-light-2: #e8eae4;
+  --ll-price: #1e3a32;
+
+  --radius-card: 10px;
+  --radius-input: 10px;
+  --radius-btn: 9px;
+  --radius-pill: 999px;
+
+  --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-h1: 47px;
+  --fs-page: 30px;
+  --fs-card: 17px;
+  --fs-body: 15px;
+  --fs-small: 13px;
+  --fs-value: 20px;
+
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--text);
+  --shadow-pop: 0 12px 32px rgba(2, 28, 21, 0.14);
+  --sidebar-w: 240px;
+  --rail-w: 72px;
+  --topbar-h: 64px;
+}
